@@ -54,8 +54,8 @@ const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <div className="w-full max-w-[95%] sm:max-w-md space-y-6 sm:space-y-8 bg-white/80 backdrop-blur-sm p-4 sm:p-8 lg:p-10 rounded-2xl shadow-xl">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-8 text-slate-100">
+      <div className="w-full max-w-[95%] sm:max-w-md space-y-6 sm:space-y-8 bg-slate-900/90 backdrop-blur-sm p-4 sm:p-8 lg:p-10 rounded-2xl shadow-2xl shadow-black/40 border border-slate-700">
         <div className="text-center">
           <div className="flex justify-center transform transition-transform hover:scale-110">
             <Shield className="h-8 w-8 sm:h-12 sm:w-12 text-indigo-600" />
@@ -84,7 +84,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
                 flex items-center gap-1 sm:gap-2 text-sm sm:text-base
                 ${type === 'admin' ? isAdmin : !isAdmin
                   ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}
+                  : 'bg-slate-800 text-slate-100 hover:bg-slate-700'}
               `}
             >
               <Icon className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -112,7 +112,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
           ].map(({ id, type, icon: Icon, placeholder, autoComplete }) => (
             <div key={id} className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Icon className="h-5 w-5 text-gray-400" />
+                <Icon className="h-5 w-5 text-slate-400" />
               </div>
               <input
                 id={id}
@@ -123,8 +123,8 @@ const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
                 value={formData[id as keyof LoginFormData]}
                 onChange={handleInputChange}
                 className="appearance-none rounded-lg relative block w-full px-3 py-2 sm:py-3 pl-10
-                  border border-gray-300 placeholder-gray-500 text-gray-900 text-sm
-                  focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+                  border border-slate-700 bg-slate-950 placeholder-slate-500 text-slate-100 text-sm
+                  focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500
                   focus:z-10 transition-all duration-200"
                 placeholder={placeholder}
               />
@@ -141,14 +141,14 @@ const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
                 onChange={handleInputChange}
                 className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
               />
-              <label htmlFor="rememberMe" className="ml-2 block text-sm text-gray-900">
+              <label htmlFor="rememberMe" className="ml-2 block text-sm text-slate-200">
                 Remember me
               </label>
             </div>
 
             <button
               type="button"
-              className="text-sm font-medium text-indigo-600 hover:text-indigo-500 transition-colors"
+              className="text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
             >
               Forgot password?
             </button>
@@ -168,11 +168,11 @@ const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
             
             {!isAdmin && (
               <div className="text-center text-sm">
-                <span className="text-gray-600">Don't have an account?</span>{' '}
+                <span className="text-slate-300">Don't have an account?</span>{' '}
                 <button 
                   type="button"
                   onClick={() => setShowRegister(true)}
-                  className="font-medium text-indigo-600 hover:text-indigo-500 transition-colors"
+                  className="font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
                 >
                   Register now
                 </button>

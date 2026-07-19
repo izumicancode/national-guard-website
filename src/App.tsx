@@ -13,7 +13,7 @@ import AdminDashboard from './components/AdminDashboard';
 
 function App() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [activePage, setActivePage] = useState<string>('home');
+  const [activePage, setActivePage] = useState<string>('login');
   const [activeExamType, setActiveExamType] = useState<string>('practice');
   const [isLoading, setIsLoading] = useState(true);
 
@@ -22,6 +22,10 @@ function App() {
     setTimeout(() => {
       setIsLoading(false);
     }, 2000);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
   }, []);
 
   const toggleDropdown = (dropdown: string) => {
@@ -95,10 +99,10 @@ function App() {
                     Access technical references, training videos, and online exams — all in one place.
                   </p>
                   <div className="flex flex-wrap gap-4">
-                    <a href="#" className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-md font-medium transition">
+                    <a href="#" className="bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-6 py-3 rounded-md font-medium transition">
                       Get Started
                     </a>
-                    <a href="#" className="bg-white hover:bg-gray-100 text-gray-800 px-6 py-3 rounded-md font-medium transition">
+                    <a href="#" className="bg-slate-800 hover:bg-slate-700 text-slate-100 px-6 py-3 rounded-md font-medium transition">
                       Explore Resources
                     </a>
                   </div>
@@ -107,7 +111,7 @@ function App() {
             </section>
 
             {/* Quick Navigation */}
-            <section className="quick-nav py-16 bg-white">
+            <section className="quick-nav py-16 bg-slate-950">
               <div className="container mx-auto px-4">
                 <h2 className="text-3xl font-bold text-center mb-12">Quick Navigation</h2>
 
@@ -123,7 +127,7 @@ function App() {
                     <p className="text-sm mb-6">Find & download technical references.</p>
                     <button
                       onClick={() => navigateTo('reference')}
-                      className="inline-block bg-white text-gray-800 hover:bg-gray-200 px-4 py-2 rounded-md text-sm font-medium transition"
+                      className="inline-block bg-slate-800 text-slate-100 hover:bg-slate-700 px-4 py-2 rounded-md text-sm font-medium transition"
                     >
                       Browse References
                     </button>
@@ -140,7 +144,7 @@ function App() {
                     <p className="text-sm mb-6">Watch expert repair tutorials.</p>
                     <button
                       onClick={() => navigateTo('videos')}
-                      className="inline-block bg-white text-gray-800 hover:bg-gray-200 px-4 py-2 rounded-md text-sm font-medium transition"
+                      className="inline-block bg-slate-800 text-slate-100 hover:bg-slate-700 px-4 py-2 rounded-md text-sm font-medium transition"
                     >
                       Watch Videos
                     </button>
@@ -157,7 +161,7 @@ function App() {
                     <p className="text-sm mb-6">Test your skills with an online exam.</p>
                     <button
                       onClick={() => navigateTo('exam')}
-                      className="inline-block bg-white text-gray-800 hover:bg-gray-200 px-4 py-2 rounded-md text-sm font-medium transition"
+                      className="inline-block bg-slate-800 text-slate-100 hover:bg-slate-700 px-4 py-2 rounded-md text-sm font-medium transition"
                     >
                       Book Exam
                     </button>
@@ -174,7 +178,7 @@ function App() {
                     <p className="text-sm mb-6">Manage references, videos & exams.</p>
                     <button
                       onClick={() => navigateTo('login')}
-                      className="inline-block bg-white text-gray-800 hover:bg-gray-200 px-4 py-2 rounded-md text-sm font-medium transition"
+                      className="inline-block bg-slate-800 text-slate-100 hover:bg-slate-700 px-4 py-2 rounded-md text-sm font-medium transition"
                     >
                       Go To Admin Panel
                     </button>
@@ -182,7 +186,7 @@ function App() {
                 </div>
 
                 <div className="text-center mt-12">
-                  <a href="#" className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md text-sm font-medium transition">
+                  <a href="#" className="inline-block bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-6 py-2 rounded-md text-sm font-medium transition">
                     Learn More
                   </a>
                 </div>
@@ -240,10 +244,10 @@ function App() {
         </div>
       </div>
 
-      <div className={`relative transition-all duration-700 ease-in-out ${isLoading ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
+      <div className={`relative transition-all duration-700 ease-in-out ${isLoading ? 'opacity-0 scale-95' : 'opacity-100 scale-100'} bg-slate-950 text-slate-100 min-h-screen`}>
         <div className="relative flex flex-col min-h-screen">
           {/* Header/Navigation */}
-          <header className={`bg-white shadow-md ${activePage === 'chat' || activePage === 'paper-gen' ? 'fixed' : 'sticky'} ${activePage === 'login' ? 'hidden' : 'block'} w-full top-0 z-50`}>
+          <header className={`bg-slate-950 shadow-lg shadow-black/20 ${activePage === 'chat' || activePage === 'paper-gen' ? 'fixed' : 'sticky'} ${activePage === 'login' ? 'hidden' : 'block'} w-full top-0 z-50`}>
             <div className="container mx-auto px-4 py-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
@@ -251,7 +255,7 @@ function App() {
                   <button
                     data-page="home"
                     onClick={() => navigateTo('home')}
-                    className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 ${activePage === 'home' ? 'font-semibold text-blue-600' : ''
+                    className={`text-slate-200 hover:text-white transition-colors duration-200 ${activePage === 'home' ? 'font-semibold text-white' : ''
                       }`}
                   >
                     <img src={Logo} alt="logo" className="h-16 w-auto" />
@@ -267,7 +271,7 @@ function App() {
                       e.stopPropagation();
                       toggleDropdown('mobile-menu');
                     }}
-                    className="text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 p-2 rounded-md"
+                    className="text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 p-2 rounded-md"
                   >
                     {activeDropdown === 'mobile-menu' ? (
                       <X className="h-6 w-6" />
@@ -282,7 +286,7 @@ function App() {
                   <button
                     data-page="home"
                     onClick={() => navigateTo('home')}
-                    className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 ${activePage === 'home' ? 'font-semibold text-blue-600' : ''
+                    className={`text-slate-200 hover:text-white transition-colors duration-200 ${activePage === 'home' ? 'font-semibold text-white' : ''
                       }`}
                   >
                     Home
@@ -292,7 +296,7 @@ function App() {
                   <button
                     data-page="reference"
                     onClick={() => navigateTo('reference')}
-                    className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 ${activePage === 'reference' ? 'font-semibold text-blue-600' : ''}`}
+                    className={`text-slate-200 hover:text-white transition-colors duration-200 ${activePage === 'reference' ? 'font-semibold text-white' : ''}`}
                   >
                     Reference
                   </button>
@@ -301,7 +305,7 @@ function App() {
                   <button
                     data-page="videos"
                     onClick={() => navigateTo('videos')}
-                    className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 ${activePage === 'videos' ? 'font-semibold text-blue-600' : ''
+                    className={`text-slate-200 hover:text-white transition-colors duration-200 ${activePage === 'videos' ? 'font-semibold text-white' : ''
                       }`}
                   >
                     Videos
@@ -314,7 +318,7 @@ function App() {
                         e.stopPropagation();
                         toggleDropdown('exam');
                       }}
-                      className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 flex items-center gap-1 group ${activePage === 'exam' ? 'font-semibold text-blue-600' : ''
+                      className={`text-slate-200 hover:text-white transition-colors duration-200 flex items-center gap-1 group ${activePage === 'exam' ? 'font-semibold text-white' : ''
                         }`}
                     >
                       Exam
@@ -322,10 +326,10 @@ function App() {
                         }`} />
                     </button>
                     {activeDropdown === 'exam' && (
-                      <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 animate-fadeIn z-50">
+                      <div className="absolute top-full left-0 mt-2 w-48 bg-slate-900 rounded-md shadow-xl py-2 animate-fadeIn z-50 border border-slate-700">
                         <button
                           onClick={() => navigateTo('exam', 'practice')}
-                          className={`block w-full text-left px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 ${activePage === 'exam' && activeExamType === 'practice' ? 'bg-blue-50 text-blue-600' : ''
+                          className={`block w-full text-left px-4 py-2 text-slate-200 hover:bg-slate-800 hover:text-white ${activePage === 'exam' && activeExamType === 'practice' ? 'bg-slate-800 text-white' : ''
                             }`}
                         >
                           Book Exam
@@ -333,7 +337,7 @@ function App() {
 
                         <button
                           onClick={() => navigateTo('quiz-app')}
-                          className={`block w-full text-left px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 ${activePage === 'quiz-app' ? 'bg-blue-50 text-blue-600' : ''
+                          className={`block w-full text-left px-4 py-2 text-slate-200 hover:bg-slate-800 hover:text-white ${activePage === 'quiz-app' ? 'bg-slate-800 text-white' : ''
                             }`}
                         >
                           Take Exam
@@ -346,7 +350,7 @@ function App() {
                   <button
                     data-page="contact"
                     onClick={() => navigateTo('contact')}
-                    className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 ${activePage === 'contact' ? 'font-semibold text-blue-600' : ''
+                    className={`text-slate-200 hover:text-white transition-colors duration-200 ${activePage === 'contact' ? 'font-semibold text-white' : ''
                       }`}
                   >
                     Contact
@@ -356,7 +360,7 @@ function App() {
                   <button
                     data-page="login"
                     onClick={() => navigateTo('login')}
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors duration-200"
+                    className="bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-4 py-2 rounded-md transition-colors duration-200"
                   >
                     Login
                   </button>
@@ -365,7 +369,7 @@ function App() {
 
               {/* Mobile Navigation Menu */}
               {activeDropdown === 'mobile-menu' && (
-                <nav className="md:hidden mt-4 pb-4 border-t border-gray-200 animate-slideDown">
+                <nav className="md:hidden mt-4 pb-4 border-t border-slate-700 animate-slideDown">
                   <div className="flex flex-col space-y-4 pt-4">
                     <button
                       data-page="home"
@@ -373,7 +377,7 @@ function App() {
                         navigateTo('home');
                         toggleDropdown('mobile-menu');
                       }}
-                      className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 ${activePage === 'home' ? 'font-semibold text-blue-600' : ''
+                      className={`text-slate-200 hover:text-white transition-colors duration-200 ${activePage === 'home' ? 'font-semibold text-white' : ''
                         }`}
                     >
                       Home
@@ -384,7 +388,7 @@ function App() {
                         navigateTo('videos');
                         toggleDropdown('mobile-menu');
                       }}
-                      className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 ${activePage === 'videos' ? 'font-semibold text-blue-600' : ''
+                      className={`text-slate-200 hover:text-white transition-colors duration-200 ${activePage === 'videos' ? 'font-semibold text-white' : ''
                         }`}
                     >
                       Videos
@@ -396,7 +400,7 @@ function App() {
                           navigateTo('exam');
                           toggleDropdown('mobile-menu');
                         }}
-                        className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 w-full text-center ${activePage === 'exam' ? 'font-semibold text-blue-600' : ''
+                        className={`text-slate-200 hover:text-white transition-colors duration-200 w-full text-center ${activePage === 'exam' ? 'font-semibold text-white' : ''
                           }`}
                       >
                         Exam
@@ -408,7 +412,7 @@ function App() {
                             navigateTo('exam', 'practice');
                             toggleDropdown('mobile-menu');
                           }}
-                          className={`block w-full text-left text-gray-700 hover:text-blue-600 transition-colors text-center duration-200 ${activePage === 'exam' && activeExamType === 'practice' ? 'text-blue-600' : ''
+                          className={`block w-full text-left text-slate-200 hover:text-white transition-colors text-center duration-200 ${activePage === 'exam' && activeExamType === 'practice' ? 'text-cyan-400' : ''
                             }`}
                         >
                           Book Exam
@@ -417,7 +421,7 @@ function App() {
                         <button
                           data-page="quiz-app"
                           onClick={() => navigateTo('quiz-app')}
-                          className={`block w-full text-left px-4 py-2 text-gray-700 hover:bg-blue-50 text-center hover:text-blue-600 ${activePage === 'quiz-app' ? 'bg-blue-50 text-blue-600' : ''
+                          className={`block w-full text-left px-4 py-2 text-slate-200 hover:bg-slate-800 text-center hover:text-white ${activePage === 'quiz-app' ? 'bg-slate-800 text-white' : ''
                             }`}
                         >
                           Take Exam
@@ -430,7 +434,7 @@ function App() {
                         navigateTo('contact');
                         toggleDropdown('mobile-menu');
                       }}
-                      className={`text-gray-700 hover:text-blue-600 transition-colors duration-200 ${activePage === 'contact' ? 'font-semibold text-blue-600' : ''
+                      className={`text-slate-200 hover:text-white transition-colors duration-200 ${activePage === 'contact' ? 'font-semibold text-white' : ''
                         }`}
                     >
                       Contact
@@ -441,7 +445,7 @@ function App() {
                         navigateTo('login');
                         toggleDropdown('mobile-menu');
                       }}
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors duration-200 text-center"
+                      className="bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-4 py-2 rounded-md transition-colors duration-200 text-center"
                     >
                       Login
                     </button>
@@ -456,12 +460,12 @@ function App() {
 
           {/* Footer */}
           {activePage !== 'admin-dashboard' && activePage !== 'login' && activePage !== 'chat' && activePage !== 'paper-gen' &&  (
-            <footer className="bg-gray-900 text-white mt-auto">
+            <footer className="bg-slate-950 text-slate-100 mt-auto border-t border-slate-800">
               <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   <div>
-                    <h3 className="text-lg font-semibold mb-4">About Us</h3>
-                    <p className="text-gray-400">
+                    <h3 className="text-lg font-semibold mb-4 text-white">About Us</h3>
+                    <p className="text-slate-400">
                       We provide comprehensive technical training and resources for engineering professionals.
                     </p>
                   </div>
@@ -469,36 +473,36 @@ function App() {
                   <div>
                     <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
                     <ul className="space-y-2">
-                      <li><button data-page="videos" onClick={() => navigateTo('videos')} className="text-gray-400 hover:text-white">Video Library</button></li>
-                      <li><button data-page="exam" onClick={() => navigateTo('exam')} className="text-gray-400 hover:text-white">Book Exam</button></li>
-                      <li><button data-page="contact" onClick={() => navigateTo('contact')} className="text-gray-400 hover:text-white">Contact Us</button></li>
+                      <li><button data-page="videos" onClick={() => navigateTo('videos')} className="text-slate-400 hover:text-white">Video Library</button></li>
+                      <li><button data-page="exam" onClick={() => navigateTo('exam')} className="text-slate-400 hover:text-white">Book Exam</button></li>
+                      <li><button data-page="contact" onClick={() => navigateTo('contact')} className="text-slate-400 hover:text-white">Contact Us</button></li>
                     </ul>
                   </div>
 
                   <div>
                     <h3 className="text-lg font-semibold mb-4">Contact Info</h3>
                     <ul className="space-y-2">
-                      <a href='mailto: ' className="flex items-center text-gray-400">
+                      <a href='mailto: ' className="flex items-center text-slate-400">
                         <Mail size={16} className="mr-2" />
                         info@example.com
                       </a>
-                      <li className="flex items-center text-gray-400">
+                      <li className="flex items-center text-slate-400">
                         <Phone size={16} className="mr-2" />
                         +1 (555) 123-4567
                       </li>
-                      <li className="flex items-center text-gray-400">
+                      <li className="flex items-center text-slate-400">
                         <MapPin size={16} className="mr-2" />
                         123 Tech Street, CA 94043
                       </li>
                     </ul>
                     <div className="flex space-x-4 mt-4">
-                      <a href="#" className="text-gray-400 hover:text-white">
+                      <a href="#" className="text-slate-400 hover:text-white">
                         <Facebook size={20} />
                       </a>
-                      <a href="#" className="text-gray-400 hover:text-white">
+                      <a href="#" className="text-slate-400 hover:text-white">
                         <Twitter size={20} />
                       </a>
-                      <a href="#" className="text-gray-400 hover:text-white">
+                      <a href="#" className="text-slate-400 hover:text-white">
                         <Linkedin size={20} />
                       </a>
                     </div>
@@ -518,8 +522,8 @@ function App() {
               data-page="paper-gen"
               onClick={() => navigateTo('paper-gen')}
               aria-label="Open Paper Generation"
-              className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-all duration-300">
-              <FileText className="text-gray-800 h-8 w-8" />
+              className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-all duration-300">
+              <FileText className="text-slate-100 h-8 w-8" />
             </button>
           </div>
         ) : (
@@ -528,8 +532,8 @@ function App() {
               data-page="chat"
               onClick={() => navigateTo('chat')}
               aria-label="Open Chat"
-              className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-all duration-300">
-              <MessageCircle className="text-gray-800 h-8 w-8" />
+              className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-all duration-300">
+              <MessageCircle className="text-slate-100 h-8 w-8" />
             </button>
           </div>
         ))}

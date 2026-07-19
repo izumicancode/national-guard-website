@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Mail, Lock, User, Shield, UserPlus } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 
 interface RegProps {
   onBackToLogin: () => void;
@@ -25,16 +24,16 @@ const Reg: React.FC<RegProps> = ({ onBackToLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-xl shadow-lg">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 text-slate-100">
+      <div className="max-w-md w-full space-y-8 bg-slate-900/95 p-10 rounded-xl shadow-xl shadow-black/40 border border-slate-800">
         <div className="text-center">
           <div className="flex justify-center">
-            <UserPlus className="h-12 w-12 text-blue-600" />
+            <UserPlus className="h-12 w-12 text-cyan-400" />
           </div>
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
+          <h2 className="mt-6 text-3xl font-extrabold text-white">
             Create your account
           </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-slate-300">
             Join us to access technical resources and training materials
           </p>
         </div>
@@ -56,7 +55,7 @@ const Reg: React.FC<RegProps> = ({ onBackToLogin }) => {
                   onChange={(e) => setName(e.target.value)}
                   aria-label="Full Name"
                   aria-describedby="name-error"
-                  className={`appearance-none rounded-md relative block w-full px-3 py-3 pl-10 border ${name ? 'border-gray-300' : 'border-red-600'} placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm`}
+                  className={`appearance-none rounded-md relative block w-full px-3 py-3 pl-10 border ${name ? 'border-slate-700' : 'border-red-600'} placeholder-slate-500 bg-slate-950 text-slate-100 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 focus:z-10 sm:text-sm`}
                   placeholder="Full Name"
                 />
                 {name === '' && <p id="name-error" className="text-red-600">Please enter your full name.</p>}
@@ -78,7 +77,7 @@ const Reg: React.FC<RegProps> = ({ onBackToLogin }) => {
                   onChange={(e) => setEmail(e.target.value)}
                   aria-label="Email address"
                   aria-describedby="email-error"
-                  className={`appearance-none rounded-md relative block w-full px-3 py-3 pl-10 border ${email.includes('@') ? 'border-gray-300' : 'border-red-600'} placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm`}
+                  className={`appearance-none rounded-md relative block w-full px-3 py-3 pl-10 border ${email.includes('@') ? 'border-slate-700' : 'border-red-600'} placeholder-slate-500 bg-slate-950 text-slate-100 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 focus:z-10 sm:text-sm`}
                   placeholder="Email address"
                 />
                 {!email.includes('@') && <p id="email-error" className="text-red-600">Please enter a valid email address.</p>}
@@ -100,7 +99,7 @@ const Reg: React.FC<RegProps> = ({ onBackToLogin }) => {
                   onChange={(e) => setPassword(e.target.value)}
                   aria-label="Password"
                   aria-describedby="password-error"
-                  className={`appearance-none rounded-md relative block w-full px-3 py-3 pl-10 border ${password.length >= 8 ? 'border-gray-300' : 'border-red-600'} placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm`}
+                  className={`appearance-none rounded-md relative block w-full px-3 py-3 pl-10 border ${password.length >= 8 ? 'border-slate-700' : 'border-red-600'} placeholder-slate-500 bg-slate-950 text-slate-100 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 focus:z-10 sm:text-sm`}
                   placeholder="Password"
                 />
                 {password.length < 8 && <p id="password-error" className="text-red-600">Please enter a password with at least 8 characters.</p>}
@@ -122,7 +121,7 @@ const Reg: React.FC<RegProps> = ({ onBackToLogin }) => {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   aria-label="Confirm Password"
                   aria-describedby="confirm-password-error"
-                  className={`appearance-none rounded-md relative block w-full px-3 py-3 pl-10 border ${password === confirmPassword ? 'border-gray-300' : 'border-red-600'} placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm`}
+                  className={`appearance-none rounded-md relative block w-full px-3 py-3 pl-10 border ${password === confirmPassword ? 'border-slate-700' : 'border-red-600'} placeholder-slate-500 bg-slate-950 text-slate-100 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 focus:z-10 sm:text-sm`}
                   placeholder="Confirm Password"
                 />
                 {password !== confirmPassword && <p id="confirm-password-error" className="text-red-600">Passwords do not match!</p>}
@@ -133,7 +132,7 @@ const Reg: React.FC<RegProps> = ({ onBackToLogin }) => {
           <div>
             <button
               type="submit"
-              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-slate-950 bg-cyan-500 hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
             >
               Register
             </button>
