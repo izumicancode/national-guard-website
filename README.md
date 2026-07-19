@@ -15,5 +15,3 @@ National Guard is a modern web platform designed to teach technical engineering 
 - Modern & Responsive UI
 - Dark Mode Support
 - Fast & Scalable
-
-<h3><a href="https://national-guard-lemon.vercel.app" target="_blank">🔗 Live Preview</a></h3>
